@@ -1,0 +1,91 @@
+{
+  "act": {
+    "act": "第一幕：雾岛晨潮",
+    "title": "雾岛上的采样唱片",
+    "description": "两位歌手分占两条独唱槽；副话筒在隔岸歌手的长句收声中途挪机位，礁壁重投尾句。可在两种交片约定之间切换重跑。"
+  },
+  "contract": "availability",
+  "hintsEnabled": true,
+  "singers": [
+    {
+      "id": "S1",
+      "label": "近岸歌手·岚",
+      "shore": "近岸"
+    },
+    {
+      "id": "S2",
+      "label": "隔岸歌手·潮",
+      "shore": "隔岸"
+    }
+  ],
+  "partitions": [
+    {
+      "id": 0,
+      "replicas": [
+        "reef-A1",
+        "reef-A2"
+      ],
+      "followerLag": 1
+    },
+    {
+      "id": 1,
+      "replicas": [
+        "reef-B1",
+        "reef-B2"
+      ],
+      "followerLag": 1
+    }
+  ],
+  "mics": [
+    {
+      "id": "M1",
+      "role": "primary",
+      "label": "主话筒（船首固定）",
+      "assignedPartition": 0
+    },
+    {
+      "id": "M2",
+      "role": "secondary",
+      "label": "副话筒（可移动机位）",
+      "assignedPartition": 1
+    }
+  ],
+  "script": [
+    {
+      "at": 1,
+      "singerId": "S1",
+      "lyric": "雾起时灯还没醒"
+    },
+    {
+      "at": 2,
+      "singerId": "S2",
+      "lyric": "隔岸有人替我哼"
+    },
+    {
+      "at": 3,
+      "singerId": "S1",
+      "lyric": "礁壁把声音折回来"
+    },
+    {
+      "at": 4,
+      "singerId": "S2",
+      "lyric": "一条歌两个方向",
+      "planMove": "secondary:0"
+    },
+    {
+      "at": 5,
+      "singerId": "S1",
+      "lyric": "针落纹回潮不退"
+    },
+    {
+      "at": 6,
+      "singerId": "S2",
+      "lyric": "尾句漂到岸台清"
+    },
+    {
+      "at": 8,
+      "planMove": "secondary:1",
+      "note": "副话筒挪回槽 1，礁壁重投先前漏收的尾句"
+    }
+  ]
+}

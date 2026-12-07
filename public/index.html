@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>雾岛上的采样唱片 · 图形入口</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>雾岛上的采样唱片</h1>
+    <span id="tripBadge" class="badge">未开船</span>
+    <span id="tickBadge" class="badge">潮刻 0</span>
+    <span id="genBadge" class="badge">消费组世代 0</span>
+    <label class="switch">
+      <input type="checkbox" id="hintToggle" checked />
+      声呐辅助提示
+    </label>
+    <span class="muted">交片约定</span>
+    <select id="contractSelect">
+      <option value="availability">粗纹片 · 偏重两位歌手都入录（至少一次）</option>
+      <option value="provenance">来历片 · 每句来历可证（幂等 + 双副本确认）</option>
+    </select>
+    <button id="newTripBtn" class="primary">按当前剧本开新一趟船</button>
+    <button id="tickBtn">走一潮刻</button>
+    <button id="autoBtn">自动播完</button>
+    <button id="tideBtn" class="warn">换潮（转听筒）</button>
+    <button id="settleBtn">交片结算</button>
+  </header>
+
+  <main>
+    <section>
+      <div class="panel">
+        <h2>船上听音舞台
+          <span class="meta">金色副话筒可拖到任一独唱槽；拖动若撞在途尾句会触发漏收重投</span>
+        </h2>
+        <div class="stage-wrap">
+          <div id="stage">
+            <div class="island">
+              <div class="hill">雾岛 · 真实歌位已藏，唱片只记槽号与偏移</div>
+              <div id="singerLine"></div>
+            </div>
+            <div class="slot" data-partition="0">
+              <h3>独唱槽 0 <span class="reef" id="reef0"></span></h3>
+              <div class="records" id="records0"></div>
+            </div>
+            <div class="slot" data-partition="1">
+              <h3>独唱槽 1 <span class="reef" id="reef1"></span></h3>
+              <div class="records" id="records1"></div>
+            </div>
+            <div class="boat">船沿：主话筒固定船首 · 副话筒可移动机位 · 尾句在途 2 潮刻落针</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>声呐报站
+          <span class="meta" id="sonarMeta"></span>
+        </h2>
+        <div id="sonar"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="panel">
+        <div class="tabs">
+          <button data-tab="crew" class="active">船员协作舱</button>
+          <button data-tab="shore">岸台分声部清点</button>
+          <button data-tab="editor">第一幕样本（可修改）</button>
+          <button data-tab="audit">对照件 / 复核</button>
+        </div>
+
+        <div class="tabview active" id="tab-crew">
+          <div id="verdictBox"></div>
+          <h2 style="margin-top:4px">协作舱核验清单 <span class="meta">全部由服务端引擎计算</span></h2>
+          <table>
+            <thead><tr><th>核验项</th><th>状态</th><th>证据</th></tr></thead>
+            <tbody id="crewTable"></tbody>
+          </table>
+          <h2 style="margin-top:16px">已刻入唱片的回句</h2>
+          <table>
+            <thead><tr><th>话筒</th><th>槽/偏移</th><th>歌手·句序</th><th>唱词</th><th>标记</th></tr></thead>
+            <tbody id="committedTable"></tbody>
+          </table>
+        </div>
+
+        <div class="tabview" id="tab-shore">
+          <h2>岸台留音清点 <span class="meta">换潮或结算时生成</span></h2>
+          <div id="reconcileBox"></div>
+        </div>
+
+        <div class="tabview" id="tab-editor">
+          <h2>第一幕可修改样本 <span class="meta">保存后重开船生效</span></h2>
+          <p class="muted">
+            可改歌手、唱词、开唱潮刻（at）、调度（planMove 形如 <code>secondary:0</code>）、礁壁延迟（followerLag）。
+            结构约束：只许两条独唱槽，每槽两个反射副本，主/副两枚话筒。
+          </p>
+          <textarea id="scenarioEditor" spellcheck="false"></textarea>
+          <div class="row" style="margin-top:10px">
+            <button id="saveScenarioBtn" class="primary">保存样本</button>
+            <button id="reloadScenarioBtn">重新读取</button>
+            <span id="scenarioMsg" class="muted"></span>
+          </div>
+          <div id="scenarioError" class="error-text"></div>
+        </div>
+
+        <div class="tabview" id="tab-audit">
+          <h2>声呐报站对照件 <span class="meta">交片后落盘 audit/，下一人可复核材料</span></h2>
+          <div class="row" style="margin-bottom:10px">
+            <button id="refreshAuditBtn">刷新对照件清单</button>
+            <span class="muted">每份含剧本哈希、动作回放与总摘要 SHA-256</span>
+          </div>
+          <div id="auditList"></div>
+          <div id="auditVerify"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
